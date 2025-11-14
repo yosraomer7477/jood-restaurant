@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من نحن | مطاعم جود</title>
+<link rel="stylesheet" href="about.css">
+</head>
+
+<body>
+
+<!-- ▬▬▬▬ زر اللغة ▬▬▬▬ -->
+<div class="language-switch">
+    <span id="enBtn" onclick="setLang('en')">EN</span>
+    <span id="arBtn" class="active" onclick="setLang('ar')">AR</span>
+</div>
+
+<!-- ▬▬▬▬ البانر العلوي + اللوقو الجديد ▬▬▬▬ -->
+<header class="top-banner">
+    <img src="images/jood.jpeg"
+</header>
+
+<!-- ▬▬▬▬ أقسام من نحن ▬▬▬▬ -->
+<section class="about-selector">
+
+    <!-- أيقونات -->
+    <div class="icons-row">
+
+        <div class="icon-box" onclick="showTab('msg')">
+            <img src="images/icon-message.png">
+            <p data-ar="رسالتنا" data-en="Our Message">رسالتنا</p>
+        </div>
+
+        <div class="icon-box" onclick="showTab('values')">
+            <img src="images/icon-values.png">
+            <p data-ar="قيمنا" data-en="Our Values">قيمنا</p>
+        </div>
+
+        <div class="icon-box" onclick="showTab('vision')">
+            <img src="images/icon-vision.png">
+            <p data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</p>
+        </div>
+
+        <div class="icon-box" onclick="showTab('story')">
+            <img src="images/icon-story.png">
+            <p data-ar="قصتنا" data-en="Our Story">قصتنا</p>
+        </div>
+
+    </div>
+
+    <!-- المحتوى -->
+    <div class="tab-content">
+
+        <!-- رسالتنا -->
+        <div id="msg" class="tab-box active">
+            <h2 data-ar="رسالتنا" data-en="Our Message">رسالتنا</h2>
+            <p data-ar="نسعى في مطاعم جود لتقديم أشهى الأطباق المشوية بجودة عالية وخدمة راقية."
+               data-en="At Jood Restaurants, we aim to serve the finest grilled meals with top quality and exceptional service.">
+               نسعى في مطاعم جود لتقديم أشهى الأطباق المشوية بجودة عالية وخدمة راقية.
+            </p>
+        </div>
+
+        <!-- قيمنا -->
+        <div id="values" class="tab-box">
+            <h2 data-ar="قيمنا" data-en="Our Values">قيمنا</h2>
+
+            <ul>
+                <li data-ar="الجودة أولاً" data-en="Quality First">الجودة أولاً</li>
+                <li data-ar="الاحترام والشفافية" data-en="Respect & Transparency">الاحترام والشفافية</li>
+                <li data-ar="تجربة فريدة" data-en="Unique Experience">تجربة فريدة</li>
+                <li data-ar="العمل الجماعي" data-en="Teamwork">العمل الجماعي</li>
+                <li data-ar="الالتزام بخدمة العملاء" data-en="Customer Commitment">الالتزام بخدمة العملاء</li>
+            </ul>
+        </div>
+
+        <!-- رؤيتنا -->
+        <div id="vision" class="tab-box">
+            <h2 data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</h2>
+            <p data-ar="أن نصبح الوجهة الأولى لعشاق البرغر المشوي في المنطقة."
+               data-en="To become the top destination for grilled burger lovers in the region.">
+               أن نصبح الوجهة الأولى لعشاق البرغر المشوي في المنطقة.
+            </p>
+        </div>
+
+        <!-- قصتنا -->
+        <div id="story" class="tab-box">
+            <h2 data-ar="قصتنا" data-en="Our Story">قصتنا</h2>
+            <p data-ar="بدأت رحلتنا من شغف صغير بالنكهات الأصيلة حتى أصبحنا علامة مميزة."
+               data-en="Our journey began with a passion for authentic flavors until we became a distinguished brand.">
+               بدأت رحلتنا من شغف صغير بالنكهات الأصيلة حتى أصبحنا علامة مميزة.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ▬▬▬▬ فريقنا ▬▬▬▬ -->
+<section class="team-section">
+    <h2 data-ar="فريقنا" data-en="Our Team">فريقنا</h2>
+
+    <div class="team-container">
+
+        <div class="team-card">
+            <img src="images/team1.jpg">
+            <h3 data-ar="أحمد سالم" data-en="Ahmed Saleh">أحمد سالم</h3>
+            <p data-ar="المدير العام" data-en="General Manager">المدير العام</p>
+        </div>
+
+        <div class="team-card">
+            <img src="images/team2.jpg">
+            <h3 data-ar="محمد علي" data-en="Mohammed Ali">محمد علي</h3>
+            <p data-ar="الشيف الرئيسي" data-en="Head Chef">الشيف الرئيسي</p>
+        </div>
+
+        <div class="team-card">
+            <img src="images/team3.jpg">
+            <h3 data-ar="سارة حسن" data-en="Sara Hassan">سارة حسن</h3>
+            <p data-ar="خدمة العملاء" data-en="Customer Support">خدمة العملاء</p>
+        </div>
+
+        <div class="team-card">
+            <img src="images/team4.jpg">
+            <h3 data-ar="نور الدين" data-en="Nour Aldeen">نور الدين</h3>
+            <p data-ar="التطوير والجودة" data-en="Quality & Development">التطوير والجودة</p>
+        </div>
+
+        <div class="team-card">
+            <img src="images/team5.jpg">
+            <h3 data-ar="ليلى يوسف" data-en="Laila Yousif">ليلى يوسف</h3>
+            <p data-ar="الإدارة المالية" data-en="Financial Manager">الإدارة المالية</p>
+        </div>
+
+        <div class="team-card">
+            <img src="images/team6.jpg">
+            <h3 data-ar="ياسر محمود" data-en="Yasir Mahmoud">ياسر محمود</h3>
+            <p data-ar="الإشراف الداخلي" data-en="Internal Supervisor">الإشراف الداخلي</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ▬▬▬▬ رحلتنا ▬▬▬▬ -->
+<section class="journey">
+    <h2 data-ar="رحلة نجاحنا" data-en="Our Journey">رحلة نجاحنا</h2>
+    <p data-ar="منذ تأسيس مطاعم جود مررنا بمحطات نجاح كبيرة صنعت اسمنا."
+       data-en="Since our establishment, we passed major success milestones that shaped our brand.">
+       منذ تأسيس مطاعم جود مررنا بمحطات نجاح كبيرة صنعت اسمنا.
+    </p>
+
+    <div class="journey-gallery">
+        <img src="images/j1.jpg">
+        <img src="images/j2.jpg">
+        <img src="images/j3.jpg">
+        <img src="images/j4.jpg">
+    </div>
+</section>
+
+<script src="about.js"></script>
+
+</body>
+</html>

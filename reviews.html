@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آراء العملاء | Customer Reviews - مطاعم جود</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --wine:#b22222;
+      --wine-dark:#8b0000;
+      --bg:#f8f8f8;
+      --white:#ffffff;
+      --text:#1c1c1c;
+      --gold:#f1c40f;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Tajawal',system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);color:var(--text);
+      line-height:1.6;
+    }
+    header{
+      background:var(--wine);
+      color:#fff;
+      text-align:center;
+      padding:50px 20px;
+    }
+	header {
+  background: var(--wine);
+  color: #fff;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-content h1 {
+  font-size: 34px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.header-content h1 span {
+  display: inline;
+  font-size: 26px;
+  color: #ffd9d9;
+  margin-right: 6px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #fff;
+  margin: 0 8px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.main-nav a:hover {
+  color: #ffcc00;
+}
+    header h1{font-size:44px;margin-bottom:8px;}
+    header span{font-size:18px;color:#ffe6e6;}
+
+    .reviews{
+      max-width:1100px;margin:50px auto;padding:0 16px;
+    }
+    .reviews h2{
+      color:var(--wine);font-size:32px;text-align:center;margin-bottom:30px;
+    }
+    .grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:24px;
+    }
+    .card{
+      background:var(--white);
+      border-radius:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+      padding:24px;
+      text-align:center;
+      transition:.3s;
+    }
+    .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.15)}
+    .card img{
+      width:90px;height:90px;border-radius:50%;
+      object-fit:cover;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);
+    }
+    .card h3{color:var(--wine);margin-bottom:6px;font-size:20px;}
+    .stars{color:var(--gold);margin:8px 0;}
+    .card p{font-size:16px;color:#444;}
+
+    /* نموذج إضافة رأي */
+    .add-review{
+      background:var(--white);
+      margin-top:60px;
+      padding:30px 24px;
+      border-radius:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+    }
+    .add-review h3{
+      text-align:center;color:var(--wine);
+      font-size:26px;margin-bottom:16px;
+    }
+    form{
+      max-width:600px;margin:0 auto;
+      display:flex;flex-direction:column;gap:14px;
+    }
+    input,textarea{
+      padding:12px 14px;border:1px solid #ccc;
+      border-radius:8px;font-size:16px;outline:none;transition:.2s;
+    }
+    input:focus,textarea:focus{border-color:var(--wine);}
+    textarea{resize:none;min-height:110px;}
+
+    /* النجوم التفاعلية */
+    .rating{text-align:center;direction:ltr;}
+    .rating i{
+      font-size:30px;color:#ccc;cursor:pointer;transition:.25s;
+    }
+    .rating i.active,
+    .rating i:hover,
+    .rating i:hover ~ i{color:var(--gold);}
+    /* تأثير الوميض الذهبي */
+    .flash{
+      animation:flashGold 1s ease-in-out;
+    }
+    @keyframes flashGold{
+      0%{text-shadow:0 0 0px gold;}
+      50%{text-shadow:0 0 20px gold;}
+      100%{text-shadow:0 0 0px gold;}
+    }
+
+    .send-btn{
+      background:var(--wine);color:#fff;border:none;
+      padding:14px;font-size:18px;border-radius:10px;
+      font-weight:700;cursor:pointer;transition:.25s;
+      margin-top:8px;
+    }
+    .send-btn:hover{background:var(--wine-dark);transform:translateY(-2px);}
+
+    .alert{
+      display:none;text-align:center;background:#fff6e6;
+      border:1px solid #f1c40f;color:#6b4c00;
+      padding:14px;border-radius:10px;margin-top:20px;
+      font-weight:600;
+    }
+
+    footer{
+      background:var(--wine);color:#fff;text-align:center;
+      padding:40px 16px;margin-top:60px;
+    }
+    footer p{font-size:18px;margin:6px 0}
+    .social{display:flex;justify-content:center;gap:16px;margin:14px 0}
+    .social a{color:#fff;font-size:20px;transition:.25s}
+    .social a:hover{color:#ffcc00}
+    .copy{color:#e6e6e6;font-size:14px;margin-top:8px}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <h1>⭐ آراء العملاء | Customer Reviews</h1>
+    <nav class="main-nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="menu.html">المنيو</a>
+      <a href="branches.html">الفروع</a>
+      <a href="reviews.html">آراء العملاء</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<section class="reviews">
+  <h2>آراء حقيقية من عملائنا</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+      <h3>أحمد علي | Ahmed Ali</h3>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>البرغر لذيذ جدًا والجو راقٍ. أنصح الجميع بتجربة مطاعم جود.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+      <h3>سارة محمد | Sarah Mohamed</h3>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>خدمة ممتازة والطعام طازج دائمًا. أحب العصائر الطبيعية جدًا.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+      <h3>عبد الرحمن خالد | Abdurrahman Khalid</h3>
+      <div class="stars">⭐⭐⭐⭐</div>
+      <p>تجربة رائعة جدًا، تعامل الموظفين محترم، والمشاوي ممتازة 👌</p>
+    </div>
+  </div>
+
+  <div class="add-review">
+    <h3>أضف رأيك | Add Your Review</h3>
+    <form id="reviewForm">
+      <input type="text" id="name" placeholder="اسمك | Your Name" required>
+      <textarea id="comment" placeholder="اكتب رأيك هنا | Write your feedback" required></textarea>
+      <div class="rating" id="rating">
+        <i class="fa-solid fa-star" data-value="5"></i>
+        <i class="fa-solid fa-star" data-value="4"></i>
+        <i class="fa-solid fa-star" data-value="3"></i>
+        <i class="fa-solid fa-star" data-value="2"></i>
+        <i class="fa-solid fa-star" data-value="1"></i>
+      </div>
+      <button type="submit" class="send-btn">إرسال رأيك | Submit Review</button>
+    </form>
+    <div class="alert" id="alert">🎉 تم استلام رأيك بنجاح! شكرًا لمشاركتك ❤️</div>
+  </div>
+</section>
+
+<footer>
+  <p><i class="fa-solid fa-phone"></i> 0912 345 678</p>
+  <p><i class="fa-solid fa-envelope"></i> info@joodrestaurant.com</p>
+  <div class="social">
+    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+    <a href="#"><i class="fa-brands fa-snapchat"></i></a>
+    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+  </div>
+  <div class="copy">جميع الحقوق محفوظة © 2025 مطاعم جود</div>
+</footer>
+
+<script>
+  // نجوم التقييم التفاعلية
+  const stars = document.querySelectorAll('.rating i');
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener('click', () => {
+      selectedRating = star.getAttribute('data-value');
+      stars.forEach(s => s.classList.remove('active'));
+      star.classList.add('active');
+      let prev = star.nextElementSibling;
+      while(prev){prev.classList.add('active');prev=prev.nextElementSibling;}
+    });
+  });
+
+  // عند الإرسال
+  const form = document.getElementById('reviewForm');
+  const alertBox = document.getElementById('alert');
+  const ratingBox = document.getElementById('rating');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    alertBox.style.display = 'block';
+    ratingBox.classList.add('flash'); // تشغيل الوميض الذهبي
+    setTimeout(()=> ratingBox.classList.remove('flash'), 1000);
+    form.reset();
+    stars.forEach(s => s.classList.remove('active'));
+    setTimeout(()=> alertBox.style.display='none', 3000);
+  });
+</script>
+
+</body>
+</html>

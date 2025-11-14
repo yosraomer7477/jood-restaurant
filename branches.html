@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروعنا | مطاعم جود</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --wine: #b22222;
+      --white: #ffffff;
+      --bg: #f5f5f5;
+      --text: #222;
+    }
+
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      background-color: var(--wine);
+      padding: 35px 20px;
+      color: var(--white);
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header span {
+      font-size: 26px;
+      display: block;
+      color: #ffd9d9;
+      margin-top: 8px;
+    }
+
+    /* أزرار المدن */
+    .cities {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin: 40px auto;
+      max-width: 800px;
+    }
+
+    .city-btn {
+      background-color: var(--wine);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .city-btn:hover,
+    .city-btn.active {
+      background-color: #8b0000;
+      transform: scale(1.05);
+    }
+
+    /* الخريطة */
+    .map-container {
+      width: 100%;
+      height: 500px;
+      transition: opacity 0.6s ease;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 0;
+    }
+
+    /* معلومات الفرع */
+    .branch-info {
+      text-align: center;
+      background-color: var(--white);
+      padding: 30px;
+      margin: 0 auto;
+      width: 100%;
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.08);
+      animation: fadeIn 0.7s ease;
+    }
+
+    .branch-info h2 {
+      color: var(--wine);
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .branch-info p {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 12px;
+    }
+
+    .branch-info a {
+      display: inline-block;
+      margin-top: 8px;
+      background-color: var(--wine);
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .branch-info a:hover {
+      background-color: #8b0000;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* الفوتر */
+    footer {
+      background-color: var(--wine);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 40px;
+    }
+
+    footer p {font-size: 18px; margin: 6px 0;}
+    footer .social-icons {
+      margin: 15px 0;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+    footer .social-icons a {
+      color: #fff;
+      font-size: 22px;
+      transition: 0.3s;
+    }
+    footer .social-icons a:hover {color: #ffcc00;}
+    footer .copyright {
+      margin-top: 20px;
+      font-size: 15px;
+      color: #ddd;
+    }
+	/* ===== الشريط العلوي ===== */
+.top-nav {
+  background: var(--wine);
+  text-align: left;
+  padding: 20px 50px; /* ↓ زودنا المسافة العمودية عشان ينزل لتحت */
+  position: relative;
+  top: 25px; /* ↓ يخلي الشريط ينزل شوي لتحت */
+}
+
+.top-nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 14px;
+  font-weight: 600;
+  transition: 0.3s;
+  font-size: 18px; /* ↑ كبّرنا الخط */
+}
+
+.top-nav a:hover {
+  color: #ffcc00;
+}
+
+.top-nav a.active {
+  color: #ffcc00;
+  font-weight: 700;
+}
+
+  </style>
+</head>
+<body>
+<!-- شريط التنقل -->
+<nav class="top-nav">
+  <a href="index.html">الرئيسية</a>
+  <a href="menu.html">المنيو</a>
+  <a href="branches.html" class="active">الفروع</a>
+  <a href="reviews.html">آراء العملاء</a>
+  <a href="contact.html">تواصل معنا</a>
+</nav>
+
+  <header>
+    فروعنا | Our Branches
+    <span>اكتشف مواقع مطاعم جود في مختلف المدن</span>
+  </header>
+
+  <!-- أزرار المدن -->
+  <div class="cities">
+    <button class="city-btn active" data-map="https://www.google.com/maps?q=Khartoum,Sudan&output=embed" data-info="📍 الخرطوم | Khartoum<br>العمارات - شارع 15<br>☎️ 0912 777 888">الخرطوم | Khartoum</button>
+    <button class="city-btn" data-map="https://www.google.com/maps?q=Wad+Madani,Sudan&output=embed" data-info="📍 مدني | Wad Madani<br>شارع النيل - وسط المدينة<br>☎️ 0912 555 666">مدني | Wad Madani</button>
+    <button class="city-btn" data-map="https://www.google.com/maps?q=Atbara,Sudan&output=embed" data-info="📍 عطبرة | Atbara<br>شارع النيل - السوق المركزي<br>☎️ 0912 123 456">عطبرة | Atbara</button>
+    <button class="city-btn" data-map="https://www.google.com/maps?q=Kassala,Sudan&output=embed" data-info="📍 كسلا | Kassala<br>شارع الجمهورية - وسط المدينة<br>☎️ 0912 111 222">كسلا | Kassala</button>
+    <button class="city-btn" data-map="https://www.google.com/maps?q=Gadarif,Sudan&output=embed" data-info="📍 القضارف | Gadarif<br>الحي التجاري - بالقرب من المول<br>☎️ 0912 333 444">القضارف | Gadarif</button>
+    <button class="city-btn" data-map="https://www.google.com/maps?q=Wadi+Halfa,Sudan&output=embed" data-info="📍 حلفا | Halfa<br>السوق الرئيسي - شرق النيل<br>☎️ 0912 999 000">حلفا | Halfa</button>
+  </div>
+
+  <!-- الخريطة -->
+  <div class="map-container" id="mapContainer">
+    <iframe id="mapFrame" src="https://www.google.com/maps?q=Khartoum,Sudan&output=embed" allowfullscreen loading="lazy"></iframe>
+  </div>
+
+  <!-- معلومات الفرع -->
+  <div class="branch-info" id="branchInfo">
+    <h2>الخرطوم | Khartoum</h2>
+    <p>العمارات - شارع 15</p>
+    <p>☎️ 0912 777 888</p>
+    <a href="https://www.google.com/maps?q=Khartoum,Sudan" target="_blank">📍 عرض على Google Maps</a>
+  </div>
+
+  <!-- الفوتر -->
+  <footer>
+    <p><i class="fa-solid fa-phone"></i> 0912 345 678</p>
+    <p><i class="fa-solid fa-envelope"></i> info@joodrestaurant.com</p>
+
+    <div class="social-icons">
+      <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="#"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#"><i class="fa-brands fa-snapchat"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+
+    <div class="copyright">
+      جميع الحقوق محفوظة © 2025 مطاعم جود
+    </div>
+  </footer>
+
+  <script>
+    const cityButtons = document.querySelectorAll('.city-btn');
+    const mapFrame = document.getElementById('mapFrame');
+    const mapContainer = document.getElementById('mapContainer');
+    const branchInfo = document.getElementById('branchInfo');
+
+    cityButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        cityButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const newMap = button.dataset.map;
+        const infoHtml = button.dataset.info;
+
+        // حركة ناعمة
+        mapContainer.style.opacity = '0';
+        branchInfo.style.opacity = '0';
+
+        setTimeout(() => {
+          mapFrame.src = newMap;
+          branchInfo.innerHTML = `
+            <h2>${infoHtml.split('<br>')[0].replace('📍','')}</h2>
+            <p>${infoHtml.split('<br>')[1]}</p>
+            <p>${infoHtml.split('<br>')[2]}</p>
+            <a href="${newMap.replace('&output=embed','')}" target="_blank">📍 عرض على Google Maps</a>
+          `;
+          mapContainer.style.opacity = '1';
+          branchInfo.style.opacity = '1';
+        }, 500);
+      });
+    });
+  </script>
+
+</body>
+</html>

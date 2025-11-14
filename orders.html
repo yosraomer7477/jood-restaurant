@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طلباتك - مطاعم جود</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo">مطاعم جود</div>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+</header>
+<nav class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+        <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+        <li><a href="menu.html"><i class="fas fa-utensils"></i> القائمة</a></li>
+        <li><a href="orders.html"><i class="fas fa-receipt"></i> طلباتك</a></li>
+        <li><a href="testimonials.html"><i class="fas fa-comment-dots"></i> آراء العملاء</a></li>
+        <li><a href="contact.html"><i class="fas fa-phone"></i> اتصل بنا</a></li>
+    </ul>
+</nav>
+
+<section style="padding:50px 10%;">
+    <h2>طلباتك</h2>
+    <p>اختر ما تريد طلبه من قائمتنا وأرسل طلبك مباشرة.</p>
+    <form>
+        <label>الاسم:</label><br>
+        <input type="text" name="name" style="padding:8px; width:100%; margin-bottom:10px;"><br>
+        <label>رقم الهاتف:</label><br>
+        <input type="tel" name="phone" style="padding:8px; width:100%; margin-bottom:10px;"><br>
+        <label>اختر الطلب:</label><br>
+        <select style="padding:8px; width:100%; margin-bottom:10px;">
+            <option>برغر لحم</option>
+            <option>بيتزا مارجريتا</option>
+            <option>سلطة سيزر</option>
+        </select><br>
+        <label>ملاحظات:</label><br>
+        <textarea style="padding:8px; width:100%; margin-bottom:10px;"></textarea><br>
+        <button type="submit" style="padding:12px 20px; background:#9e8e7a; color:#fff; border:none; border-radius:5px;">إرسال الطلب</button>
+    </form>
+</section>
+
+<script>
+function toggleMenu() {
+    var menu = document.getElementById('mobileMenu');
+    if(menu.style.display === "block") { menu.style.display = "none"; } 
+    else { menu.style.display = "block"; }
+}
+</script>
+</body>
+</html>

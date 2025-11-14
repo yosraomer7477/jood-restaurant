@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معنا | Jood Restaurants</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ==== الشريط العلوي ==== */
+    .navbar {
+      background: var(--wine, #800000);
+      color: var(--white, #fff);
+      padding: 10px 0;
+      text-align: center;
+      font-size: 17px;
+      font-weight: bold;
+    }
+    .navbar a {
+      color: var(--white, #fff);
+      margin: 0 12px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .navbar a:hover {
+      text-decoration: underline;
+      color: var(--beige, #f4e1c1);
+    }
+
+    /* ==== العنوان ==== */
+    .contact-header {
+      background: var(--beige, #f4e1c1);
+      text-align: center;
+      padding: 50px 20px 30px;
+    }
+    .contact-header h2 {
+      font-size: 36px;
+      color: var(--wine, #800000);
+      margin: 0;
+    }
+    .contact-header p {
+      font-size: 20px;
+      color: var(--wine, #800000);
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* ==== نموذج التواصل ==== */
+    .contact-form {
+      max-width: 550px;
+      margin: 40px auto;
+      padding: 25px;
+      background: var(--white, #fff);
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    .contact-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--wine, #800000);
+      text-align: right;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 15px;
+      direction: rtl;
+    }
+    .contact-form button {
+      background: var(--wine, #800000);
+      color: var(--white, #fff);
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+      width: 100%;
+    }
+    .contact-form button:hover {
+      background: #a00000;
+    }
+
+    /* ==== رسالة النجاح ==== */
+    .success-message {
+      display: none;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 18px;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    /* ==== زر العودة ==== */
+    .back-home {
+      display: none;
+      text-align: center;
+      margin-top: 15px;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+    }
+    .back-home a {
+      background: var(--wine, #800000);
+      color: white;
+      text-decoration: none;
+      padding: 10px 25px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    .back-home a:hover {
+      background: #b22222;
+    }
+
+    /* ==== الحركة ==== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==== الشريط العلوي ==== -->
+  <div class="navbar">
+    <a href="index.html">الرئيسية</a> |
+    <a href="menu.html">المنيو</a> |
+    <a href="reviews.html">آراء العملاء</a> |
+    <a href="branches.html">الفروع</a> |
+    <a href="contact.html">تواصل معنا</a>
+  </div>
+
+  <!-- ==== العنوان ==== -->
+  <section class="contact-header">
+    <h2>تواصل معنا | <span style="font-size: 30px;">Contact Us</span></h2>
+    <p>نسعد بتواصلك معنا في مطاعم جود</p>
+  </section>
+
+  <!-- ==== نموذج التواصل ==== -->
+  <form id="contactForm" action="https://formspree.io/f/mblqllgd" method="POST" class="contact-form" onsubmit="return handleSubmit(event)">
+    <label for="name">الاسم الكامل:</label>
+    <input type="text" id="name" name="name" placeholder="اكتب اسمك" required>
+
+    <label for="email">البريد الإلكتروني:</label>
+    <input type="email" id="email" name="email" placeholder="اكتب بريدك الإلكتروني" required>
+
+    <label for="message">الرسالة:</label>
+    <textarea id="message" name="message" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+
+    <button type="submit">إرسال</button>
+
+    <!-- رسالة النجاح -->
+    <div class="success-message" id="successMessage">
+      ✅ تم إرسال رسالتك بنجاح! شكرًا لتواصلك معنا ❤️
+    </div>
+
+    <!-- زر الرجوع للرئيسية -->
+    <div class="back-home" id="backHome">
+      <a href="index.html">الرجوع إلى الصفحة الرئيسية</a>
+    </div>
+  </form>
+
+  <script>
+    async function handleSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        form.reset();
+        const msg = document.getElementById("successMessage");
+        const back = document.getElementById("backHome");
+        msg.style.display = "block";
+        back.style.display = "block";
+        msg.style.animation = "fadeIn 1s forwards";
+        back.style.animation = "fadeIn 1.5s forwards";
+        setTimeout(() => {
+          msg.style.display = "none";
+          back.style.display = "none";
+        }, 6000);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آراء العملاء - مطاعم جود</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+.testimonials-section { padding:50px 10%; background:#f7f7f7; }
+.testimonial { background:#fff; padding:20px; margin-bottom:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.testimonial p { font-size:16px; color:#333; margin:0 0 10px 0; }
+.testimonial span { font-weight:700; color:#9e8e7a; }
+</style>
+</head>
+<body>
+<header class="header">
+    <div class="logo">مطاعم جود</div>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+</header>
+<nav class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+        <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+        <li><a href="menu.html"><i class="fas fa-utensils"></i> القائمة</a></li>
+        <li><a href="orders.html"><i class="fas fa-receipt"></i> طلباتك</a></li>
+        <li><a href="testimonials.html"><i class="fas fa-comment-dots"></i> آراء العملاء</a></li>
+        <li><a href="contact.html"><i class="fas fa-phone"></i> اتصل بنا</a></li>
+    </ul>
+</nav>
+
+<section class="testimonials-section">
+    <div class="testimonial" data-aos="fade-up">
+        <p>"أفضل تجربة طعام! جودة ونظافة وخدمة ممتازة."</p>
+        <span>- أحمد محمد</span>
+    </div>
+    <div class="testimonial" data-aos="fade-up" data-aos-delay="100">
+        <p>"أطباق لذيذة وأجواء رائعة، أنصح الجميع بزيارتهم."</p>
+        <span>- سارة علي</span>
+    </div>
+    <div class="testimonial" data-aos="fade-up" data-aos-delay="200">
+        <p>"السرعة في الخدمة والاهتمام بالتفاصيل يجعلهم مميزين."</p>
+        <span>- خالد يوسف</span>
+    </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init();
+function toggleMenu() {
+    var menu = document.getElementById('mobileMenu');
+    if(menu.style.display === "block") { menu.style.display = "none"; } 
+    else { menu.style.display = "block"; }
+}
+</script>
+</body>
+</html>

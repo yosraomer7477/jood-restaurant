@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مطعم الذواقة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>مطعم الذواقة</h1>
+    <nav>
+      <ul>
+        <li><a href="#menu">القائمة</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h2>أشهى الوجبات السريعة بطابع شرقي وغربي</h2>
+    <button onclick="orderNow()">اطلب الآن</button>
+  </section>
+
+  <section id="menu">
+    <h2>القائمة</h2>
+    <div class="item">
+      <h3>برجر كلاسيك</h3>
+      <p>لحم بقري مشوي مع جبنة وخضروات طازجة</p>
+      <span>45 جنيه</span>
+    </div>
+    <div class="item">
+      <h3>دجاج مقرمش</h3>
+      <p>قطع دجاج متبلة ومقلية بطريقة كنتاكي</p>
+      <span>50 جنيه</span>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>من نحن</h2>
+    <p>مطعم الذواقة يقدم تجربة فريدة من نوعها في عالم الوجبات السريعة، بجودة عالية وخدمة ممتازة.</p>
+  </section>
+
+  <section id="contact">
+    <h2>اتصل بنا</h2>
+    <form>
+      <input type="text" placeholder="الاسم" required>
+      <input type="email" placeholder="البريد الإلكتروني" required>
+      <textarea placeholder="رسالتك" required></textarea>
+      <button type="submit">إرسال</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>جميع الحقوق محفوظة © مطعم الذواقة 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
